@@ -53,3 +53,27 @@ options:
     - name: wild
       text: '{{stormStrength_wild}}'
     value: normal
+- name: fog
+  url: ConqueringChristmas.fog
+  header: '{{fog}}'
+  text: '{{fog_details}}'
+  display: UCP2Switch
+  contents:
+    type: boolean
+    value: true
+- name: clouds
+  url: ConqueringChristmas.clouds
+  header: '{{clouds}}'
+  text: '{{clouds_details}}'
+  display: UCP2Switch
+  contents:
+    type: boolean
+    value: true
+- name: music
+  url: ConqueringChristmas.music
+  header: '{{music}}'
+  text: '{{music_details}}'
+  display: UCP2Switch
+  contents:
+    type: boolean
+    value: true
