@@ -43,6 +43,8 @@ local SNOW = {
     { name = "cloudsHigh", image = DIR .. "clouds.tga", color = { 250, 251, 254 }, dark = { 140, 146, 160 },
       alpha = 0.45, cover = 2.5, texel = 10, wind = 1.5, zoom = { 0.4, 0.9 } },
   },
+  -- drawn and timed as Map Weather 1.0.1 to 1.0.3 did
+  draw = "screen", blend = "dither", timing = "game", pause = "wait", windTurn = "round", newGame = "fresh",
   states = {
     -- clear and cold: a few high clouds, no fog
     { name = "none", density = 0, speed = 0.85, wind = 0.1, dwell = { 150, 400 }, fade = { 15, 30 },

@@ -1,11 +1,11 @@
 name: ConqueringChristmas
 author: Monsterfish_ & Krarilotus
-version: 1.0.11
+version: 1.0.12
 dependencies:
   files: ^1.2.0
   framework: ">=3.0.5"
   frontend: ">=1.0.9"
-  map-weather: ^1.0.1
+  map-weather: ^1.0.8
 tags:
 - textures
 display-name: Conquering Christmas
