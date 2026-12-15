@@ -69,11 +69,3 @@ options:
   contents:
     type: boolean
     value: true
-- name: music
-  url: ConqueringChristmas.music
-  header: '{{music}}'
-  text: '{{music_details}}'
-  display: UCP2Switch
-  contents:
-    type: boolean
-    value: true

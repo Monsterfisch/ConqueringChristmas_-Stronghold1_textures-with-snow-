@@ -17,4 +17,4 @@ UCP framework and reused subsystem APIs: the Unofficial Crusader Patch contribut
 
 These credits do not change any original license or grant additional rights.
 
-music/fx/music: songs from the first Stronghold (Firefly Studios, composer Robert L. Euvino), rehosted as Firefly has allowed for its music.
+resources/fx/music: songs from the first Stronghold (the oud_ and flt_ files are silence, so only those songs play) (Firefly Studios, composer Robert L. Euvino), rehosted as Firefly has allowed for its music.

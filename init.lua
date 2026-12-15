@@ -16,9 +16,9 @@ local SNOW = {
     per = 150,
     max = 16384,
     layers = {
-      { share = 40, size = { 1.6, 2.2 }, speed = { 0.45, 0.7 }, alpha = 0.9, sway = 1, swayTime = 5, wind = 0.6 },
-      { share = 38, size = { 2.8, 3.8 }, speed = { 0.85, 1.2 }, alpha = 1, sway = 1, swayTime = 4, wind = 0.8, soft = 0.35 },
-      { share = 22, size = { 4.5, 6.5 }, speed = { 1.4, 2.0 }, alpha = 1, sway = 2, swayTime = 3.5, wind = 1, soft = 0.45 },
+      { share = 40, size = { 1.6, 2.2 }, speed = { 0.45, 0.7 }, alpha = 0.9, sway = 1, swayTime = 5, wind = 0.6, depth = 0.85 },
+      { share = 38, size = { 2.8, 3.8 }, speed = { 0.85, 1.2 }, alpha = 1, sway = 1, swayTime = 4, wind = 0.8, soft = 0.35, depth = 0.85 },
+      { share = 22, size = { 4.5, 6.5 }, speed = { 1.4, 2.0 }, alpha = 1, sway = 2, swayTime = 3.5, wind = 1, soft = 0.45, depth = 0.85 },
     },
   },
   sheets = {
@@ -52,28 +52,28 @@ local SNOW = {
     { name = "frost", density = 0, speed = 0.85, wind = 0.05, cover = 0.2, shade = 0.1, dwell = { 60, 150 },
       fade = { 20, 40 }, sheets = { fog = 1, cloudsLow = 0.4, cloudsHigh = 0.3 },
       next = { none = 0.7, flurries = 0.3 } },
-    { name = "flurries", density = 0.1, speed = 0.85, wind = 0.25, cover = 0.25, shade = 0.15,
+    { name = "flurries", density = 0.1, haze = 0.05, speed = 0.85, wind = 0.25, cover = 0.25, shade = 0.15,
       dwell = { 120, 300 }, fade = { 8, 15 },
       sheets = { shadows = 0.4, fog = 0.35, cloudsLow = 0.6, cloudsHigh = 0.5 },
       next = { none = 0.45, frost = 0.1, light = 0.45 } },
-    { name = "light", density = 0.25, speed = 0.9, wind = 0.3, cover = 0.4, shade = 0.3,
+    { name = "light", density = 0.25, haze = 0.08, speed = 0.9, wind = 0.3, cover = 0.4, shade = 0.3,
       dwell = { 150, 360 }, fade = { 10, 20 },
       sheets = { fog = 0.5, cloudsLow = 0.8, cloudsHigh = 0.7 },
       next = { none = 0.2, flurries = 0.35, steady = 0.45 } },
-    { name = "steady", density = 0.42, speed = 1, size = 1.05, wind = 0.4, cover = 0.6, shade = 0.5,
+    { name = "steady", density = 0.42, haze = 0.12, speed = 1, size = 1.05, wind = 0.4, cover = 0.6, shade = 0.5,
       dwell = { 120, 300 }, fade = { 10, 20 },
       sheets = { fog = 0.35, cloudsLow = 1, cloudsHigh = 0.8 },
       next = { none = 0.1, flurries = 0.15, light = 0.25, thick = 0.3, heavy = 0.2 } },
-    { name = "thick", density = 0.58, speed = 1.1, size = 1.1, wind = 0.5, gust = 0.5, turbulence = 0.25,
+    { name = "thick", density = 0.58, haze = 0.16, speed = 1.1, size = 1.1, wind = 0.5, gust = 0.5, turbulence = 0.25,
       cover = 0.75, shade = 0.65, sheets = { fog = 0.25, cloudsLow = 1, cloudsHigh = 1 },
       dwell = { 60, 150 }, fade = { 8, 15 }, next = { light = 0.15, steady = 0.4, heavy = 0.45 } },
-    { name = "heavy", density = 0.72, speed = 1.15, size = 1.15, wind = 0.6, gust = 0.8, turbulence = 0.35,
+    { name = "heavy", density = 0.72, haze = 0.2, speed = 1.15, size = 1.15, wind = 0.6, gust = 0.8, turbulence = 0.35,
       lift = 0.3, cover = 0.85, shade = 0.8, sheets = { fog = 0.2, cloudsLow = 1, cloudsHigh = 1 },
       dwell = { 60, 120 }, fade = { 8, 15 }, next = { light = 0.1, steady = 0.35, thick = 0.45, blizzard = 0.1 } },
-    { name = "blizzard", density = 0.86, speed = 1.2, size = 1.2, wind = 0.75, gust = 1.2, turbulence = 0.5,
+    { name = "blizzard", density = 0.86, haze = 0.26, speed = 1.2, size = 1.2, wind = 0.75, gust = 1.2, turbulence = 0.5,
       lift = 0.6, cover = 0.95, shade = 0.9, sheets = { fog = 0.15, cloudsLow = 1, cloudsHigh = 1 },
       dwell = { 45, 90 }, fade = { 8, 12 }, next = { thick = 0.35, heavy = 0.6, storm = 0.05 } },
-    { name = "storm", density = 1, speed = 1.3, size = 1.3, wind = 0.9, gust = 1.7, turbulence = 0.65, lift = 1,
+    { name = "storm", density = 1, haze = 0.3, speed = 1.3, size = 1.3, wind = 0.9, gust = 1.7, turbulence = 0.65, lift = 1,
       cover = 1, shade = 1, sheets = { fog = 0.1, cloudsLow = 1, cloudsHigh = 1 },
       dwell = { 45, 90 }, fade = 6, fadeOut = { 15, 20 }, next = { heavy = 0.3, blizzard = 0.7 } },
   },
@@ -150,10 +150,6 @@ return {
   enable = function(self, config)
     modules.files:registerFileSource('ucp/plugins/ConqueringChristmas/resources/')
     if type(config) ~= "table" then config = {} end
-    -- Stronghold's songs in place of Crusader's (music/fx/music, kept out of the repo)
-    if config.music ~= false then
-      modules.files:registerFileSource('ucp/plugins/ConqueringChristmas/music/')
-    end
     if config.snowfall ~= false then
       configure(config)
       modules["map-weather"]:setWeather(SNOW)
