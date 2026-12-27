@@ -17,3 +17,7 @@ stormStrength_details: "La violence des rafales et des tourbillons dans la forte
 stormStrength_gentle: "Douce"
 stormStrength_normal: "Normale"
 stormStrength_wild: "Sauvage"
+fog: "Fog"
+fog_details: "Ground fog gathers in still, freezing weather and light snow, thickest over water."
+clouds: "Clouds"
+clouds_details: "Snow clouds drift over the map when you zoom out, grey and thick in heavy snow, and their shadows over the ground on clear days."

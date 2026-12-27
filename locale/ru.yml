@@ -17,3 +17,7 @@ stormStrength_details: "Насколько сильно дуют порывы и
 stormStrength_gentle: "Мягкая"
 stormStrength_normal: "Обычная"
 stormStrength_wild: "Дикая"
+fog: "Fog"
+fog_details: "Ground fog gathers in still, freezing weather and light snow, thickest over water."
+clouds: "Clouds"
+clouds_details: "Snow clouds drift over the map when you zoom out, grey and thick in heavy snow, and their shadows over the ground on clear days."
