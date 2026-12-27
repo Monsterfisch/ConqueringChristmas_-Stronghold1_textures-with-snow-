@@ -10,7 +10,17 @@
 -- Speeds, wind, gust and turbulence are pixels per 1/60 s; dwell, fade and linger times are seconds.
 local DIR = "ucp/plugins/ConqueringChristmas/weather/"
 
+-- at night (Map Weather's experimental night): buildings lit in 3D, with their own few lights where
+-- somebody is home or at work or on the walls, and the shapes of walls, goods, rocks and plants
+local NIGHT = { models = DIR .. "night/buildings.depth", sprites = DIR .. "night/small.sprites" }
+
 local SNOW = {
+  night = NIGHT,
+  -- on calm nights now and then an owl (made for these packs, see weather/sounds/CREDITS.md)
+  sounds = {
+    { name = "owl", file = { DIR .. "sounds/owl1.wav", DIR .. "sounds/owl2.wav" }, volume = 0.7, time = "night",
+      zoom = { 0.6, 2 }, far = 0.15 },
+  },
   particles = {
     color = { 255, 255, 255 },
     per = 150,
@@ -48,15 +58,15 @@ local SNOW = {
   states = {
     -- clear and cold: a few high clouds, no fog
     { name = "none", density = 0, speed = 0.85, wind = 0.1, dwell = { 150, 400 }, fade = { 15, 30 },
-      sheets = { shadows = 1, cloudsHigh = 0.25 },
+      sheets = { shadows = 1, cloudsHigh = 0.25 }, sounds = { owl = 1 },
       next = { frost = 0.3, flurries = 0.7 } },
     -- still freezing fog: no snow, thick ground fog
     { name = "frost", density = 0, speed = 0.85, wind = 0.05, cover = 0.2, shade = 0.1, dwell = { 60, 150 },
-      fade = { 20, 40 }, sheets = { fog = 1, cloudsLow = 0.4, cloudsHigh = 0.3 },
+      fade = { 20, 40 }, sheets = { fog = 1, cloudsLow = 0.4, cloudsHigh = 0.3 }, sounds = { owl = 1 },
       next = { none = 0.7, flurries = 0.3 } },
     { name = "flurries", density = 0.1, haze = 0.05, speed = 0.85, wind = 0.25, cover = 0.25, shade = 0.15,
       dwell = { 120, 300 }, fade = { 8, 15 },
-      sheets = { shadows = 0.4, fog = 0.35, cloudsLow = 0.6, cloudsHigh = 0.5 },
+      sheets = { shadows = 0.4, fog = 0.35, cloudsLow = 0.6, cloudsHigh = 0.5 }, sounds = { owl = 0.5 },
       next = { none = 0.45, frost = 0.1, light = 0.45 } },
     { name = "light", density = 0.25, haze = 0.08, speed = 0.9, wind = 0.3, cover = 0.4, shade = 0.3,
       dwell = { 150, 360 }, fade = { 10, 20 },
